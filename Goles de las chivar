@@ -1,0 +1,93 @@
+#include <stdio.h>
+#include <stdlib.h>
+#define p printf
+#define s scanf
+
+int main()
+
+{
+    int i, pro,suma, ver, opcion, menu =0;
+    int a[6]= {1,2,0,0,3,2}; //en el corchete va la cantidad de elementos y en la llaves van los elementos
+
+    while(menu !=6)
+    {
+        p("Bienvenido a, elija la opci�n que quiera realizar\n\n");
+        p("1.- Ver todos los resultados\n\n");
+        p("2.- Ver resultado de un partido especifico\n\n");
+        p("3.- Modificar todos los resultados\n\n");
+        p("4.- Modificar un resultado\n\n");
+        p("5.- Ver el promedio\n\n");
+        p("6.- Salir");
+    p("\n===============================================================================================\n");
+    s("%d", &menu);
+
+    switch(menu)
+    {
+    case 1:
+    for (i = 0; i < 6; i ++)
+        {suma+=a[i];//
+        p("El marcador del juego %d es %d\n\n", i+1, a[i]);
+    }
+
+     p("\n================================================================================================\n");
+     break;
+
+     case 2:
+    p("Elija    entre el 1 y el 5 el partido del cual quiera ver el resultado\n");
+    s("%d", &ver);
+    if(ver>=1 && ver<=6){
+        int indice =ver -1; //con esto me aseguro que el usuario pueda escoger una opci�n entre 1 y 6
+        p("el resultado del partido %d es: %d\n", ver, a[indice]);//se p�ne la variable indice para que trabaje con esos valores
+    }  else {p("Error, Ingrese una opcion valida");}
+
+    p("\n================================================================================================\n");
+    break;
+
+    case 3:
+    p("Ingresa los valores para modificar los resultados:\n");
+    for (i = 0; i < 6; i++) {
+    p("Ingrese el nuevo resultado para el Partido %d: ", i + 1);
+                    // Leemos el nuevo valor y lo guardamos directamente en la posicion a[i]
+    s("%d", &a[i]); }
+    p("\n>>> Todos los resultados han sido actualizados.\n");
+
+    break;
+
+    p("\n================================================================================================\n");
+    case 4:
+   p("\nElija el numero de partido (entre 1 y 6) que desea MODIFICAR: ");
+    s("%d", &ver);
+
+    if (ver >= 1 && ver <= 6) {
+    int indice = ver - 1;
+    int nuevo_resultado;
+
+    p("El resultado actual del Partido %d es: %d\n", ver, a[indice]);
+    p("Ingrese el NUEVO resultado: ");
+    s("%d", &nuevo_resultado);
+    a[indice] = nuevo_resultado;
+    p("\n>>> El Partido %d ha sido actualizado al resultado: %d\n", ver, a[indice]);
+    } else {
+    p("Error, Ingrese una opcion valida (1 a 6) para modificar.\n");}
+
+
+    p("\n================================================================================================\n");
+     break;
+
+     case 5:
+
+     pro = suma/i;
+    p("el promedio es: %d\n", pro);
+    p("\n================================================================================================\n");
+
+     case 6:
+        p("cerrar programa, tenga buen dia");
+    p("\n================================================================================================\n");
+
+     default:
+        p("\nINGRESA UNA OPCION VALIDA\n");
+        break;
+
+    }}
+    return 0;
+}
